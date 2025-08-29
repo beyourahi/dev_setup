@@ -9,7 +9,7 @@ alias rm="rm -rf"
 alias c="clear"
 alias l="ls -la"
 alias purge="rm node_modules/ .astro .next/ .wrangler/ .open-next/ .vercel .svelte-kit/ .output/ dist/ build/ bundled/"
-
+alias reset="purge && bi && b cf-typegen && b format && b check"
 # npm
 alias n="npm"
 alias nx="npx"
@@ -58,7 +58,7 @@ alias gck="git checkout"
 alias fuckit="git add . && git commit --amend && git push --force"
 
 # prettier
-alias sexy="pnpm dlx prettier --write ."
+alias sexy="bunx prettier --write ."
 
 # cloudflare
 alias w="wrangler"
