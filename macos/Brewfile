@@ -1,0 +1,44 @@
+tap "anomalyco/tap"
+
+# Core CLIs & version control
+brew "bash"
+brew "fd"
+brew "gh"
+brew "git"
+brew "gitleaks"
+brew "jq"
+brew "parallel"
+brew "ripgrep"
+brew "scc"
+brew "shellcheck"
+brew "actionlint"
+brew "tree"
+brew "wget"
+
+# Runtimes, build & infra
+brew "cloudflared"
+brew "docker"
+brew "docker-buildx"
+brew "go"
+brew "imagemagick"
+brew "libavif"
+brew "pkgconf"
+brew "pnpm"
+brew "poppler"
+brew "sqlite"
+
+# Rust tooling
+brew "cargo-audit"
+brew "cargo-deny"
+brew "cargo-nextest"
+brew "sccache"
+
+# AI harnesses
+brew "anomalyco/tap/opencode-v2"
+
+# Desktop apps & fonts
+cask "font-jetbrains-mono-nerd-font"
+cask "linearmouse"
+cask "rectangle"
+cask "stats"
+cask "visual-studio-code"

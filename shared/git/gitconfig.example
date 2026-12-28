@@ -1,0 +1,11 @@
+[user]
+	name = YOUR_NAME
+	email = YOUR_EMAIL
+[init]
+	defaultBranch = main
+[core]
+	excludesfile = ~/.gitignore_global
+	autocrlf = input
+	eol = lf
+[pull]
+	rebase = false

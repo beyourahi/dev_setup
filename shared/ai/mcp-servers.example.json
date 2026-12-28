@@ -1,0 +1,47 @@
+{
+  "mcp": {
+    "trail": {
+      "type": "local",
+      "command": ["trail", "mcp"],
+      "enabled": true
+    },
+    "svelte": {
+      "type": "local",
+      "command": ["bunx", "-y", "@sveltejs/mcp"],
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["bunx", "-y", "@playwright/mcp"],
+      "enabled": true
+    },
+    "better-auth": {
+      "type": "remote",
+      "url": "https://mcp.better-auth.com/mcp",
+      "enabled": true
+    },
+    "cloudflare-api": {
+      "type": "remote",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CLOUDFLARE_API_TOKEN}"
+      },
+      "enabled": true
+    },
+    "cloudflare-agents-docs": {
+      "type": "remote",
+      "url": "https://agents.cloudflare.com/mcp",
+      "enabled": true
+    },
+    "resend": {
+      "type": "remote",
+      "url": "https://mcp.resend.com/mcp",
+      "enabled": true
+    },
+    "posthog": {
+      "type": "remote",
+      "url": "https://mcp.posthog.com/mcp",
+      "enabled": false
+    }
+  }
+}

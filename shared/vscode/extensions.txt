@@ -1,0 +1,3 @@
+esbenp.prettier-vscode
+pkief.material-icon-theme
+viktorqvarfordt.vscode-pitch-black-theme

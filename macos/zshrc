@@ -1,0 +1,79 @@
+# Preserve first occurrence of each PATH entry.
+typeset -U path PATH
+export PATH="$HOME/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:$HOME/.local/bin:$PATH"
+
+# Oh My Zsh
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="fino"
+HYPHEN_INSENSITIVE="true"
+COMPLETION_WAITING_DOTS="true"
+DISABLE_UNTRACKED_FILES_DIRTY="true"
+plugins=(git history-substring-search zsh-autosuggestions zsh-syntax-highlighting)
+
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+
+# Runtimes
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$HOME/.cargo/bin:$PATH"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$PNPM_HOME:$PATH"
+
+[ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+
+# System
+alias e="exit"
+alias t="touch"
+alias c="clear"
+alias l="ls -la"
+alias purge="rm -rf node_modules/ .astro .next/ .wrangler/ .open-next/ .vercel .svelte-kit/ .output/ dist/ build/ bundled/"
+alias reset="purge && bi && b cf-typegen && b format && b check"
+alias allnighter="sudo pmset -a disablesleep 1 && sudo pmset -a displaysleep 0"
+alias chillout="sudo pmset -a disablesleep 0 && sudo pmset -a displaysleep 10"
+alias loc='scc . --no-cocomo --no-min-gen --no-duplicates --no-large --sort code --exclude-ext json,jsonc,md,xml,svg,txt --exclude-dir node_modules,.svelte-kit,dist,build,coverage,vendor'
+alias ncu="npx npm-check-updates"
+
+# Package managers
+alias n="npm"
+alias nx="npx"
+alias ni="npm install"
+alias nr="npm uninstall"
+alias nd="npm run dev"
+alias nb="npm run build"
+alias ns="npm run start"
+
+alias b="bun"
+alias bx="bunx"
+alias bi="bun install"
+alias ba="bun add"
+alias br="bun remove"
+alias bd="bun run dev"
+alias bb="bun run build"
+alias bs="bun run start"
+
+# Git
+alias g="git"
+alias gs="git status"
+alias gl="git log --oneline"
+alias ga="git add ."
+alias gc="git commit -m"
+alias gam="git commit --amend"
+alias gpl="git pull"
+alias gb="git branch"
+alias gck="git checkout"
+alias ghb="gh browse"
+
+# Tools & AI
+alias oc="opencode"
+alias cc="claude"
+alias w="wrangler"
+alias wdr="wrangler deploy --outdir bundled/ --dry-run"
+
+# Machine-local overrides (gitignored, never commit)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
