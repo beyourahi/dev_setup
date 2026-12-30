@@ -98,6 +98,17 @@ fi
 
 log_step "dev_setup bootstrap (os=$TARGET_OS arch=$TARGET_ARCH profiles=$ACTIVE_PROFILES dry_run=$DRY_RUN no_gui=$NO_GUI links_only=$LINKS_ONLY)"
 
+MANIFEST_PKG_ROWS=""
+MANIFEST_PKG_ROWS_LOADED=0
+
+load_manifest_packages_once() {
+  if [ "$MANIFEST_PKG_ROWS_LOADED" -eq 1 ]; then
+    return 0
+  fi
+  MANIFEST_PKG_ROWS="$(manifest_query_packages "$REPO_ROOT/manifest/packages.json" "$TARGET_OS" "$ACTIVE_PROFILES")"
+  MANIFEST_PKG_ROWS_LOADED=1
+}
+
 install_macos_packages() {
   if ! command -v brew >/dev/null 2>&1; then
     log_step "Installing Homebrew"
@@ -120,9 +131,7 @@ install_macos_packages() {
     brew install jq
   fi
 
-  local manifest_file="$REPO_ROOT/manifest/packages.json"
-  local rows
-  rows="$(manifest_query_packages "$manifest_file" "macos" "$ACTIVE_PROFILES")"
+  load_manifest_packages_once
 
   local installed_casks=""
   if [ "$DRY_RUN" -eq 0 ] && command -v brew >/dev/null 2>&1; then
@@ -151,7 +160,7 @@ install_macos_packages() {
       fi
       casks="${casks:+$casks }$brew_cask"
     fi
-  done <<< "$rows"
+  done <<< "$MANIFEST_PKG_ROWS"
 
   if [ "$need_tap" -eq 1 ]; then
     run_cmd brew tap anomalyco/tap || log_warn "Could not tap anomalyco/tap"
@@ -199,10 +208,7 @@ install_linux_native_packages() {
   log_info "Linux distro=$LINUX_DISTRO_ID pkg_mgr=$LINUX_PKG_MGR privilege=$(privilege_mode)"
 
   linux_install_bootstrap_deps
-
-  local manifest_file="$REPO_ROOT/manifest/packages.json"
-  local rows
-  rows="$(manifest_query_packages "$manifest_file" "linux" "$ACTIVE_PROFILES")"
+  load_manifest_packages_once
 
   local native_pkgs=""
   local id check_cmd _optional _brew_pkg _brew_cask apt_p dnf_p pac_p zyp_p apk_p _bun_g _npm_g _installer
@@ -224,16 +230,14 @@ install_linux_native_packages() {
     if [ "$chosen" != "-" ]; then
       native_pkgs="${native_pkgs:+$native_pkgs }$chosen"
     fi
-  done <<< "$rows"
+  done <<< "$MANIFEST_PKG_ROWS"
 
   linux_install_packages "$native_pkgs"
   linux_apply_distro_quirks
 }
 
 install_userspace_and_js_packages() {
-  local manifest_file="$REPO_ROOT/manifest/packages.json"
-  local rows
-  rows="$(manifest_query_packages "$manifest_file" "$TARGET_OS" "$ACTIVE_PROFILES")"
+  load_manifest_packages_once
 
   local id check_cmd _optional _brew_pkg _brew_cask _apt_p _dnf_p _pac_p _zyp_p _apk_p bun_g npm_g installer
   local bun_globals=""
@@ -249,7 +253,7 @@ install_userspace_and_js_packages() {
       install_via_installer "$installer" "$TARGET_OS" "$TARGET_ARCH" || log_warn "Installer '$installer' for '$id' did not complete."
       ensure_user_paths
     fi
-  done <<< "$rows"
+  done <<< "$MANIFEST_PKG_ROWS"
 
   # Pass 2: global JS CLIs (prefer bun, fall back to npm).
   while IFS=$'\t' read -r id check_cmd _optional _brew_pkg _brew_cask _apt_p _dnf_p _pac_p _zyp_p _apk_p bun_g npm_g installer; do
@@ -262,7 +266,7 @@ install_userspace_and_js_packages() {
     elif [ "$npm_g" != "-" ]; then
       npm_globals="${npm_globals:+$npm_globals }$npm_g"
     fi
-  done <<< "$rows"
+  done <<< "$MANIFEST_PKG_ROWS"
 
   if [ -n "$bun_globals" ]; then
     log_step "Installing global JS CLIs via bun"

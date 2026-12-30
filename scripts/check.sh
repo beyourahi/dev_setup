@@ -69,7 +69,7 @@ for j in "${JSON_FILES[@]}"; do
   jq empty "$j"
 done
 
-python3 -m py_compile "$REPO_ROOT/scripts/generate-manifests.py"
+python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), filename=sys.argv[1])' "$REPO_ROOT/scripts/generate-manifests.py"
 python3 "$REPO_ROOT/scripts/generate-manifests.py" --check
 
 echo "3. Checking executable permissions and LF line endings..."
