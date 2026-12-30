@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "links": [
+    {
+      "id": "macos-zprofile",
+      "src": "macos/zprofile",
+      "dest": "~/.zprofile",
+      "os": ["macos"],
+      "mode": "symlink",
+      "gui": false
+    },
+    {
+      "id": "macos-zshrc",
+      "src": "macos/zshrc",
+      "dest": "~/.zshrc",
+      "os": ["macos"],
+      "mode": "symlink",
+      "gui": false
+    },
+    {
+      "id": "posix-shell-env",
+      "src": "shared/shell/env.sh",
+      "dest": "~/.config/dev_setup/env.sh",
+      "os": ["macos", "linux"],
+      "mode": "symlink",
+      "gui": false
+    },
+    {
+      "id": "gitignore-global",
+      "src": "shared/git/gitignore_global",
+      "dest": "~/.gitignore_global",
+      "os": ["macos", "linux", "windows"],
+      "mode": "symlink",
+      "gui": false
+    },
+    {
+      "id": "gitconfig-template",
+      "src": "shared/git/gitconfig.example",
+      "dest": "~/.gitconfig",
+      "os": ["macos", "linux", "windows"],
+      "mode": "template-if-missing",
+      "gui": false
+    },
+    {
+      "id": "vscode-settings-macos",
+      "src": "shared/vscode/settings.json",
+      "dest": "~/Library/Application Support/Code/User/settings.json",
+      "os": ["macos"],
+      "mode": "symlink",
+      "gui": true
+    },
+    {
+      "id": "vscode-settings-linux",
+      "src": "shared/vscode/settings.json",
+      "dest": "~/.config/Code/User/settings.json",
+      "os": ["linux"],
+      "mode": "symlink",
+      "gui": true
+    },
+    {
+      "id": "vscode-settings-windows",
+      "src": "shared/vscode/settings.json",
+      "dest": "$APPDATA/Code/User/settings.json",
+      "os": ["windows"],
+      "mode": "symlink",
+      "gui": true
+    },
+    {
+      "id": "windows-powershell-5-profile",
+      "src": "windows/profile.ps1",
+      "dest": "~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1",
+      "os": ["windows"],
+      "mode": "symlink",
+      "gui": false
+    },
+    {
+      "id": "windows-powershell-7-profile",
+      "src": "windows/profile.ps1",
+      "dest": "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1",
+      "os": ["windows"],
+      "mode": "symlink",
+      "gui": false
+    }
+  ]
+}

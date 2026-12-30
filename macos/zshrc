@@ -1,6 +1,6 @@
 # Preserve first occurrence of each PATH entry.
 typeset -U path PATH
-export PATH="$HOME/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:$HOME/.local/bin:$PATH"
+export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.agents/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:$PATH"
 
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"

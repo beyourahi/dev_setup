@@ -9,23 +9,69 @@
         "Type": "Microsoft.PreIndexed.Package"
       },
       "Packages": [
-        { "PackageIdentifier": "Git.Git" },
-        { "PackageIdentifier": "GitHub.cli" },
-        { "PackageIdentifier": "OpenJS.NodeJS.LTS" },
-        { "PackageIdentifier": "Python.Python.3.13" },
-        { "PackageIdentifier": "astral-sh.uv" },
-        { "PackageIdentifier": "Rustlang.Rustup" },
-        { "PackageIdentifier": "BrechtSanders.WinLibs.POSIX.MSVCRT" },
-        { "PackageIdentifier": "Microsoft.WindowsTerminal" },
-        { "PackageIdentifier": "BurntSushi.ripgrep.MSVC" },
-        { "PackageIdentifier": "jqlang.jq" },
-        { "PackageIdentifier": "SQLite.SQLite" },
-        { "PackageIdentifier": "Gitleaks.Gitleaks" },
-        { "PackageIdentifier": "koalaman.shellcheck" },
-        { "PackageIdentifier": "rhysd.actionlint" },
-        { "PackageIdentifier": "Gyan.FFmpeg" },
-        { "PackageIdentifier": "T3Tools.T3Code" },
-        { "PackageIdentifier": "Google.Chrome" }
+        {
+          "PackageIdentifier": "Git.Git"
+        },
+        {
+          "PackageIdentifier": "GitHub.cli"
+        },
+        {
+          "PackageIdentifier": "jqlang.jq"
+        },
+        {
+          "PackageIdentifier": "BurntSushi.ripgrep.MSVC"
+        },
+        {
+          "PackageIdentifier": "sharkdp.fd"
+        },
+        {
+          "PackageIdentifier": "junegunn.fzf"
+        },
+        {
+          "PackageIdentifier": "Gitleaks.Gitleaks"
+        },
+        {
+          "PackageIdentifier": "koalaman.shellcheck"
+        },
+        {
+          "PackageIdentifier": "Python.Python.3.13"
+        },
+        {
+          "PackageIdentifier": "astral-sh.uv"
+        },
+        {
+          "PackageIdentifier": "OpenJS.NodeJS.LTS"
+        },
+        {
+          "PackageIdentifier": "Rustlang.Rustup"
+        },
+        {
+          "PackageIdentifier": "Gyan.FFmpeg"
+        },
+        {
+          "PackageIdentifier": "SQLite.SQLite"
+        },
+        {
+          "PackageIdentifier": "rhysd.actionlint"
+        },
+        {
+          "PackageIdentifier": "BrechtSanders.WinLibs.POSIX.MSVCRT"
+        },
+        {
+          "PackageIdentifier": "T3Tools.T3Code"
+        },
+        {
+          "PackageIdentifier": "Cloudflare.cloudflared"
+        },
+        {
+          "PackageIdentifier": "Microsoft.WindowsTerminal"
+        },
+        {
+          "PackageIdentifier": "Microsoft.VisualStudioCode"
+        },
+        {
+          "PackageIdentifier": "Google.Chrome"
+        }
       ]
     }
   ]

@@ -1,33 +1,39 @@
+# Generated from manifest/packages.json by scripts/generate-manifests.py
+# Do not edit manually; update manifest/packages.json and re-run the generator.
+
 tap "anomalyco/tap"
 
-# Core CLIs & version control
-brew "bash"
-brew "fd"
-brew "gh"
+# Core CLI
 brew "git"
-brew "gitleaks"
+brew "gh"
+brew "curl"
 brew "jq"
-brew "parallel"
 brew "ripgrep"
-brew "scc"
+brew "fd"
+brew "fzf"
+brew "gitleaks"
 brew "shellcheck"
+brew "python@3.13"
+brew "uv"
+
+# Dev runtimes & utilities
+brew "node"
+brew "pnpm"
+brew "ffmpeg"
+brew "sqlite"
+brew "bash"
 brew "actionlint"
+brew "scc"
+brew "parallel"
 brew "tree"
 brew "wget"
-
-# Runtimes, build & infra
-brew "cloudflared"
+brew "go"
 brew "docker"
 brew "docker-buildx"
-brew "go"
 brew "imagemagick"
 brew "libavif"
 brew "pkgconf"
-brew "pnpm"
 brew "poppler"
-brew "sqlite"
-
-# Rust tooling
 brew "cargo-audit"
 brew "cargo-deny"
 brew "cargo-nextest"
@@ -36,9 +42,13 @@ brew "sccache"
 # AI harnesses
 brew "anomalyco/tap/opencode-v2"
 
+# Cloud CLIs
+brew "cloudflared"
+
 # Desktop apps & fonts
+cask "ghostty"
+cask "visual-studio-code"
 cask "font-jetbrains-mono-nerd-font"
 cask "linearmouse"
 cask "rectangle"
 cask "stats"
-cask "visual-studio-code"

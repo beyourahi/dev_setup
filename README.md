@@ -1,39 +1,41 @@
 # dev_setup
 
-Reproducible cross-platform development setup for **macOS (Apple Silicon)** and **Windows 11**.
+Declarative, idempotent, zero-secret dev bootstrap for **macOS**, **Linux** (Ubuntu/Debian, Fedora/RHEL, Arch, openSUSE, Alpine + generic fallback), and **Windows 11**.
 
-## Layout
+## Quick Start
 
-- `macos/` — Homebrew `Brewfile`, `zprofile`, `zshrc`, and `setup.sh`
-- `windows/` — `winget-packages.json`, PowerShell `profile.ps1`, and `setup.ps1`
-- `shared/git/` — `gitconfig.example` and `gitignore_global`
-- `shared/vscode/` — `settings.json` and `extensions.txt`
-- `shared/ai/` — `skills.txt`, `sync-skills.sh`, and `mcp-servers.example.json`
-- `scripts/check.sh` — syntax, JSON, and `gitleaks` secret check
-
-## Bootstrap
-
-### macOS
+### macOS & Linux
 
 ```bash
-git clone https://github.com/beyourahi/dev_setup.git ~/dev_setup
-cd ~/dev_setup
-./macos/setup.sh
+git clone https://github.com/beyourahi/dev_setup.git ~/dev_setup && cd ~/dev_setup
+./bootstrap.sh
 ```
 
-### Windows (PowerShell)
+Headless / servers (skip GUI apps & links):
+
+```bash
+./bootstrap.sh --profile core,dev,ai,cloud --no-gui
+```
+
+### Windows (PowerShell 5.1 / 7+)
 
 ```powershell
 git clone https://github.com/beyourahi/dev_setup.git "$env:USERPROFILE\dev_setup"
 cd "$env:USERPROFILE\dev_setup"
-.\windows\setup.ps1
+.\bootstrap.ps1
 ```
 
-## Post-Setup (Manual Auth Only)
+## Profiles & Modes
 
-Secrets and logins are intentionally excluded. After bootstrapping:
+- Profiles: `core`, `dev`, `ai`, `cloud`, `desktop` (`--profile core,dev` / `-Profile core,dev`)
+- Preview without changes: `./bootstrap.sh --dry-run` / `.\bootstrap.ps1 -DryRun`
+- Audit tools, PATH, links & auth readiness: `./scripts/doctor.sh` (`--json`) or `./bootstrap.sh --check` / `.\bootstrap.ps1 -Check`
+- Sync public AI skills: `./shared/ai/sync-skills.sh` (`--core-only`, `--dry-run`)
 
-1. Copy `shared/git/gitconfig.example` to `~/.gitconfig` and fill in your name and email.
-2. Authenticate CLIs locally: `gh auth login`, `wrangler login`, `opencode auth login`, `agy`, and `claude`.
-3. Optional AI skills: `./shared/ai/sync-skills.sh`.
-4. Put machine-local paths/aliases in `~/.zshrc.local` (macOS) or `~\profile.local.ps1` (Windows).
+## Layout
+
+- `manifest/` — single source of truth (`packages.json`, `links.json`)
+- `bootstrap.sh`, `bootstrap.ps1`, `lib/` — cross-platform installers & backup-safe link engine
+- `scripts/` — `generate-manifests.py`, `doctor.sh`, `check.sh`
+- `macos/`, `windows/`, `shared/` — generated manifests, shell/editor configs, and thin wrappers (`macos/setup.sh`, `windows/setup.ps1`)
+- `tests/test-bootstrap.sh` — hermetic sandbox tests

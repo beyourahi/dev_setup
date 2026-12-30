@@ -5,6 +5,11 @@
       "command": ["trail", "mcp"],
       "enabled": true
     },
+    "rust-anything": {
+      "type": "local",
+      "command": ["rust-anything", "mcp"],
+      "enabled": true
+    },
     "svelte": {
       "type": "local",
       "command": ["bunx", "-y", "@sveltejs/mcp"],
@@ -31,6 +36,16 @@
     "cloudflare-agents-docs": {
       "type": "remote",
       "url": "https://agents.cloudflare.com/mcp",
+      "enabled": true
+    },
+    "cloudflare-browser": {
+      "type": "remote",
+      "url": "https://browser.mcp.cloudflare.com/mcp",
+      "enabled": true
+    },
+    "cloudflare-containers": {
+      "type": "remote",
+      "url": "https://containers.mcp.cloudflare.com/mcp",
       "enabled": true
     },
     "resend": {

@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "homebrew_taps": [
+    "anomalyco/tap"
+  ],
+  "winget_source": {
+    "Argument": "https://cdn.winget.microsoft.com/cache",
+    "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+    "Name": "winget",
+    "Type": "Microsoft.PreIndexed.Package"
+  },
+  "profiles": {
+    "core": "Essential cross-platform CLI tools",
+    "dev": "Language runtimes, build tools, and utilities",
+    "ai": "AI coding harnesses and AXI CLI toolchain",
+    "cloud": "Cloudflare and infrastructure CLIs",
+    "desktop": "GUI applications and desktop fonts (skipped with --no-gui)"
+  },
+  "packages": [
+    {
+      "id": "git",
+      "description": "Distributed version control",
+      "profiles": ["core"],
+      "check_cmd": "git",
+      "brew": "git",
+      "apt": "git",
+      "dnf": "git",
+      "pacman": "git",
+      "zypper": "git",
+      "apk": "git",
+      "winget": "Git.Git"
+    },
+    {
+      "id": "gh",
+      "description": "GitHub CLI",
+      "profiles": ["core"],
+      "check_cmd": "gh",
+      "brew": "gh",
+      "apt": "gh",
+      "dnf": "gh",
+      "pacman": "github-cli",
+      "zypper": "gh",
+      "apk": "github-cli",
+      "winget": "GitHub.cli",
+      "installer": "gh"
+    },
+    {
+      "id": "curl",
+      "description": "HTTP client",
+      "profiles": ["core"],
+      "check_cmd": "curl",
+      "brew": "curl",
+      "apt": "curl",
+      "dnf": "curl",
+      "pacman": "curl",
+      "zypper": "curl",
+      "apk": "curl"
+    },
+    {
+      "id": "jq",
+      "description": "JSON processor",
+      "profiles": ["core"],
+      "check_cmd": "jq",
+      "brew": "jq",
+      "apt": "jq",
+      "dnf": "jq",
+      "pacman": "jq",
+      "zypper": "jq",
+      "apk": "jq",
+      "winget": "jqlang.jq"
+    },
+    {
+      "id": "ripgrep",
+      "description": "Fast recursive grep",
+      "profiles": ["core"],
+      "check_cmd": "rg",
+      "brew": "ripgrep",
+      "apt": "ripgrep",
+      "dnf": "ripgrep",
+      "pacman": "ripgrep",
+      "zypper": "ripgrep",
+      "apk": "ripgrep",
+      "winget": "BurntSushi.ripgrep.MSVC"
+    },
+    {
+      "id": "fd",
+      "description": "Fast find alternative",
+      "profiles": ["core"],
+      "check_cmd": "fd",
+      "brew": "fd",
+      "apt": "fd-find",
+      "dnf": "fd-find",
+      "pacman": "fd",
+      "zypper": "fd",
+      "apk": "fd",
+      "winget": "sharkdp.fd"
+    },
+    {
+      "id": "fzf",
+      "description": "Fuzzy finder",
+      "profiles": ["core"],
+      "check_cmd": "fzf",
+      "brew": "fzf",
+      "apt": "fzf",
+      "dnf": "fzf",
+      "pacman": "fzf",
+      "zypper": "fzf",
+      "apk": "fzf",
+      "winget": "junegunn.fzf"
+    },
+    {
+      "id": "gitleaks",
+      "description": "Secret scanner",
+      "profiles": ["core"],
+      "check_cmd": "gitleaks",
+      "brew": "gitleaks",
+      "pacman": "gitleaks",
+      "zypper": "gitleaks",
+      "apk": "gitleaks",
+      "winget": "Gitleaks.Gitleaks",
+      "installer": "gitleaks"
+    },
+    {
+      "id": "shellcheck",
+      "description": "Shell script linter",
+      "profiles": ["core"],
+      "os": ["macos", "linux", "windows"],
+      "check_cmd": "shellcheck",
+      "brew": "shellcheck",
+      "apt": "shellcheck",
+      "dnf": "ShellCheck",
+      "pacman": "shellcheck",
+      "zypper": "ShellCheck",
+      "winget": "koalaman.shellcheck",
+      "installer": "shellcheck"
+    },
+    {
+      "id": "python3",
+      "description": "Python 3 runtime",
+      "profiles": ["core"],
+      "check_cmd": "python3",
+      "check_cmd_windows": "python",
+      "brew": "python@3.13",
+      "apt": "python3",
+      "dnf": "python3",
+      "pacman": "python",
+      "zypper": "python3",
+      "apk": "python3",
+      "winget": "Python.Python.3.13"
+    },
+    {
+      "id": "uv",
+      "description": "Fast Python package and toolchain manager",
+      "profiles": ["core"],
+      "check_cmd": "uv",
+      "brew": "uv",
+      "winget": "astral-sh.uv",
+      "installer": "uv"
+    },
+    {
+      "id": "bun",
+      "description": "Bun JavaScript runtime and package manager",
+      "profiles": ["dev"],
+      "check_cmd": "bun",
+      "installer": "bun"
+    },
+    {
+      "id": "node",
+      "description": "Node.js runtime with npm",
+      "profiles": ["dev"],
+      "check_cmd": "node",
+      "brew": "node",
+      "apt": ["nodejs", "npm"],
+      "dnf": "nodejs",
+      "pacman": ["nodejs", "npm"],
+      "zypper": ["nodejs-default", "npm-default"],
+      "apk": ["nodejs", "npm"],
+      "winget": "OpenJS.NodeJS.LTS"
+    },
+    {
+      "id": "pnpm",
+      "description": "Fast disk-efficient Node package manager",
+      "profiles": ["dev"],
+      "check_cmd": "pnpm",
+      "brew": "pnpm",
+      "bun_global": "pnpm",
+      "npm_global": "pnpm"
+    },
+    {
+      "id": "rustup",
+      "description": "Rust toolchain installer (rustc and cargo)",
+      "profiles": ["dev"],
+      "check_cmd": "rustup",
+      "winget": "Rustlang.Rustup",
+      "installer": "rustup"
+    },
+    {
+      "id": "ffmpeg",
+      "description": "Audio and video processing toolkit",
+      "profiles": ["dev"],
+      "check_cmd": "ffmpeg",
+      "brew": "ffmpeg",
+      "apt": "ffmpeg",
+      "dnf": "ffmpeg-free",
+      "pacman": "ffmpeg",
+      "zypper": "ffmpeg",
+      "apk": "ffmpeg",
+      "winget": "Gyan.FFmpeg"
+    },
+    {
+      "id": "sqlite",
+      "description": "SQLite CLI",
+      "profiles": ["dev"],
+      "check_cmd": "sqlite3",
+      "brew": "sqlite",
+      "apt": "sqlite3",
+      "dnf": "sqlite",
+      "pacman": "sqlite",
+      "zypper": "sqlite3",
+      "apk": "sqlite",
+      "winget": "SQLite.SQLite"
+    },
+    {
+      "id": "bash",
+      "description": "Modern GNU Bash",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "bash",
+      "brew": "bash"
+    },
+    {
+      "id": "actionlint",
+      "description": "GitHub Actions workflow linter",
+      "profiles": ["dev"],
+      "optional": true,
+      "check_cmd": "actionlint",
+      "brew": "actionlint",
+      "winget": "rhysd.actionlint"
+    },
+    {
+      "id": "scc",
+      "description": "Fast code line counter",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "scc",
+      "brew": "scc"
+    },
+    {
+      "id": "parallel",
+      "description": "GNU parallel",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "parallel",
+      "brew": "parallel"
+    },
+    {
+      "id": "tree",
+      "description": "Directory tree viewer",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "tree",
+      "brew": "tree"
+    },
+    {
+      "id": "wget",
+      "description": "Network downloader",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "wget",
+      "brew": "wget"
+    },
+    {
+      "id": "go",
+      "description": "Go programming language",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "go",
+      "brew": "go"
+    },
+    {
+      "id": "docker",
+      "description": "Docker CLI",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "docker",
+      "brew": "docker"
+    },
+    {
+      "id": "docker-buildx",
+      "description": "Docker Buildx plugin",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "docker",
+      "brew": "docker-buildx"
+    },
+    {
+      "id": "imagemagick",
+      "description": "Image processing toolkit",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "magick",
+      "brew": "imagemagick"
+    },
+    {
+      "id": "libavif",
+      "description": "AVIF image encoder and decoder",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "avifenc",
+      "brew": "libavif"
+    },
+    {
+      "id": "pkgconf",
+      "description": "Package compiler and linker metadata tool",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "pkgconf",
+      "brew": "pkgconf"
+    },
+    {
+      "id": "poppler",
+      "description": "PDF rendering and CLI utilities",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "pdftotext",
+      "brew": "poppler"
+    },
+    {
+      "id": "cargo-audit",
+      "description": "Cargo security vulnerability scanner",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "cargo-audit",
+      "brew": "cargo-audit"
+    },
+    {
+      "id": "cargo-deny",
+      "description": "Cargo dependency graph linter",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "cargo-deny",
+      "brew": "cargo-deny"
+    },
+    {
+      "id": "cargo-nextest",
+      "description": "Next-generation Rust test runner",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "cargo-nextest",
+      "brew": "cargo-nextest"
+    },
+    {
+      "id": "sccache",
+      "description": "Shared compilation cache",
+      "profiles": ["dev"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "sccache",
+      "brew": "sccache"
+    },
+    {
+      "id": "winlibs",
+      "description": "MinGW-w64 POSIX toolchain for Windows",
+      "profiles": ["dev"],
+      "os": ["windows"],
+      "optional": true,
+      "check_cmd": "gcc",
+      "winget": "BrechtSanders.WinLibs.POSIX.MSVCRT"
+    },
+    {
+      "id": "claude",
+      "description": "Claude Code CLI",
+      "profiles": ["ai"],
+      "check_cmd": "claude",
+      "installer": "claude"
+    },
+    {
+      "id": "opencode",
+      "description": "OpenCode AI coding CLI",
+      "profiles": ["ai"],
+      "check_cmd": "opencode",
+      "brew": "anomalyco/tap/opencode-v2",
+      "bun_global": "opencode-ai",
+      "npm_global": "opencode-ai",
+      "installer": "opencode"
+    },
+    {
+      "id": "trail",
+      "description": "Trail code intelligence CLI",
+      "profiles": ["ai"],
+      "check_cmd": "trail",
+      "bun_global": "@trailhq/trail-code",
+      "npm_global": "@trailhq/trail-code"
+    },
+    {
+      "id": "rust-anything",
+      "description": "Verified incremental Rust porting CLI",
+      "profiles": ["ai"],
+      "check_cmd": "rust-anything",
+      "bun_global": "rust-anything",
+      "npm_global": "rust-anything"
+    },
+    {
+      "id": "gh-axi",
+      "description": "AXI GitHub CLI",
+      "profiles": ["ai"],
+      "check_cmd": "gh-axi",
+      "bun_global": "gh-axi",
+      "npm_global": "gh-axi"
+    },
+    {
+      "id": "notion-axi",
+      "description": "AXI Notion CLI",
+      "profiles": ["ai"],
+      "check_cmd": "notion-axi",
+      "bun_global": "notion-axi",
+      "npm_global": "notion-axi"
+    },
+    {
+      "id": "chrome-devtools-axi",
+      "description": "AXI Chrome DevTools CLI",
+      "profiles": ["ai"],
+      "check_cmd": "chrome-devtools-axi",
+      "bun_global": "chrome-devtools-axi",
+      "npm_global": "chrome-devtools-axi"
+    },
+    {
+      "id": "quota-axi",
+      "description": "AXI provider quota CLI",
+      "profiles": ["ai"],
+      "check_cmd": "quota-axi",
+      "bun_global": "quota-axi",
+      "npm_global": "quota-axi"
+    },
+    {
+      "id": "tasks-axi",
+      "description": "AXI task backlog CLI",
+      "profiles": ["ai"],
+      "check_cmd": "tasks-axi",
+      "bun_global": "tasks-axi",
+      "npm_global": "tasks-axi"
+    },
+    {
+      "id": "t3",
+      "description": "T3 Code Nightly CLI",
+      "profiles": ["ai"],
+      "os": ["macos", "windows"],
+      "optional": true,
+      "check_cmd": "t3",
+      "winget": "T3Tools.T3Code",
+      "installer": "t3"
+    },
+    {
+      "id": "cf",
+      "description": "Cloudflare CLI",
+      "profiles": ["cloud"],
+      "check_cmd": "cf",
+      "npm_global": "cf@latest",
+      "bun_global": "cf@latest"
+    },
+    {
+      "id": "wrangler",
+      "description": "Cloudflare Workers CLI",
+      "profiles": ["cloud"],
+      "check_cmd": "wrangler",
+      "npm_global": "wrangler@latest",
+      "bun_global": "wrangler@latest"
+    },
+    {
+      "id": "cloudflared",
+      "description": "Cloudflare Tunnel daemon",
+      "profiles": ["cloud"],
+      "optional": true,
+      "check_cmd": "cloudflared",
+      "brew": "cloudflared",
+      "winget": "Cloudflare.cloudflared"
+    },
+    {
+      "id": "t3-code-desktop",
+      "description": "T3 Code Nightly desktop app",
+      "profiles": ["desktop"],
+      "os": ["macos", "windows"],
+      "optional": true,
+      "check_cmd": "t3",
+      "winget": "T3Tools.T3Code",
+      "installer": "t3-code"
+    },
+    {
+      "id": "windows-terminal",
+      "description": "Windows Terminal",
+      "profiles": ["desktop"],
+      "os": ["windows"],
+      "check_cmd": "wt",
+      "winget": "Microsoft.WindowsTerminal"
+    },
+    {
+      "id": "ghostty",
+      "description": "Ghostty terminal emulator",
+      "profiles": ["desktop"],
+      "os": ["macos"],
+      "optional": true,
+      "check_cmd": "ghostty",
+      "brew_cask": "ghostty"
+    },
+    {
+      "id": "visual-studio-code",
+      "description": "Visual Studio Code",
+      "profiles": ["desktop"],
+      "os": ["macos", "windows"],
+      "optional": true,
+      "check_cmd": "code",
+      "brew_cask": "visual-studio-code",
+      "winget": "Microsoft.VisualStudioCode"
+    },
+    {
+      "id": "font-jetbrains-mono-nerd-font",
+      "description": "JetBrains Mono Nerd Font",
+      "profiles": ["desktop"],
+      "os": ["macos"],
+      "optional": true,
+      "brew_cask": "font-jetbrains-mono-nerd-font"
+    },
+    {
+      "id": "linearmouse",
+      "description": "LinearMouse input tuning",
+      "profiles": ["desktop"],
+      "os": ["macos"],
+      "optional": true,
+      "brew_cask": "linearmouse"
+    },
+    {
+      "id": "rectangle",
+      "description": "Rectangle window manager",
+      "profiles": ["desktop"],
+      "os": ["macos"],
+      "optional": true,
+      "brew_cask": "rectangle"
+    },
+    {
+      "id": "stats",
+      "description": "macOS system monitor in menu bar",
+      "profiles": ["desktop"],
+      "os": ["macos"],
+      "optional": true,
+      "brew_cask": "stats"
+    },
+    {
+      "id": "google-chrome",
+      "description": "Google Chrome browser",
+      "profiles": ["desktop"],
+      "os": ["windows"],
+      "optional": true,
+      "winget": "Google.Chrome"
+    }
+  ]
+}

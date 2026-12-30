@@ -1,10 +1,11 @@
-# Ensure user CLI bin directories are always on PATH.
+# Ensure user CLI bin directories are always on PATH (highest precedence last when prepending).
 $extraPaths = @(
-  "$env:USERPROFILE\.bun\bin",
-  "$env:USERPROFILE\.cargo\bin",
-  "$env:USERPROFILE\.local\bin",
+  "$env:APPDATA\npm",
   "$env:LOCALAPPDATA\Microsoft\WinGet\Links",
-  "$env:APPDATA\npm"
+  "$env:USERPROFILE\.cargo\bin",
+  "$env:USERPROFILE\.bun\bin",
+  "$env:USERPROFILE\.agents\bin",
+  "$env:USERPROFILE\.local\bin"
 )
 
 foreach ($p in $extraPaths) {
@@ -20,6 +21,7 @@ Set-Alias -Name bx -Value bunx
 Set-Alias -Name oc -Value opencode
 Set-Alias -Name cc -Value claude
 
+Remove-Item Alias:gl -Force -ErrorAction SilentlyContinue
 function gs { git status @args }
 function gl { git log --oneline @args }
 function bi { bun install @args }
