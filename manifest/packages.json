@@ -565,6 +565,7 @@
       "profiles": ["desktop"],
       "os": ["windows"],
       "optional": true,
+      "check_app_exe_windows": "chrome.exe",
       "winget": "Google.Chrome"
     }
   ]

@@ -216,7 +216,7 @@ assert_empty_dir "$WRAP_HOME" "macos/setup.sh wrapper dry-run"
 
 mkdir -p "$WRAP_HOME/.config/dev_setup"
 printf 'example-org/local-only-skill\n' > "$WRAP_HOME/.config/dev_setup/skills.local.txt"
-skills_out="$(HOME="$WRAP_HOME" "$REPO_ROOT/shared/ai/sync-skills.sh" --core-only --dry-run)"
+skills_out="$(HOME="$WRAP_HOME" XDG_CONFIG_HOME="$WRAP_HOME/.config" "$REPO_ROOT/shared/ai/sync-skills.sh" --core-only --dry-run)"
 grep -q "cloudflare/skills" <<< "$skills_out" || fail "sync-skills --core-only missing core skill"
 grep -q "example-org/local-only-skill" <<< "$skills_out" || fail "sync-skills should include local override file"
 if grep -q "better-auth/skills" <<< "$skills_out"; then

@@ -103,10 +103,18 @@ jobs:
             $env:APPDATA = $sandboxAppData
             $env:DEV_SETUP_SKIP_USER_PATH = "1"
 
-            # 1. Dry-run must make zero mutations
+            # 1. Dry-run must make zero mutations and log User PATH once (both unquoted array & quoted CSV)
             $dryOut = .\bootstrap.ps1 -DryRun -Profile core,dev,ai,cloud | Out-String
             if ($dryOut -notmatch "Dry-run finished with zero system changes") {
               throw "Dry-run missing completion output: $dryOut"
+            }
+            $pathLogHits = @([regex]::Matches($dryOut, "ensure User PATH contains")).Count
+            if ($pathLogHits -ne 1) {
+              throw "Expected User PATH dry-run log exactly once, got $pathLogHits"
+            }
+            $dryOutQuoted = .\bootstrap.ps1 -DryRun -Profile "core,dev,ai,cloud" | Out-String
+            if ($dryOutQuoted -notmatch "Dry-run finished with zero system changes") {
+              throw "Quoted -Profile dry-run failed: $dryOutQuoted"
             }
             if (Test-Path (Join-Path $sandbox ".gitignore_global")) {
               throw "Dry-run unexpectedly created .gitignore_global"

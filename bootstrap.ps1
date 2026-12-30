@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-  [string]$Profile = "",
+  [string[]]$Profile = @(),
   [switch]$DryRun,
   [switch]$NoGui,
   [switch]$Check,
@@ -15,6 +15,7 @@ $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $PackagesPath = Join-Path $RepoRoot "manifest\packages.json"
 $LinksPath = Join-Path $RepoRoot "manifest\links.json"
 $ValidProfiles = @("core", "dev", "ai", "cloud", "desktop")
+$script:DryRunPathLogged = $false
 
 function Write-Info([string]$Message) {
   Write-Output "[info] $Message"
@@ -39,7 +40,17 @@ function Get-LocalAppDataRoot {
   return (Join-Path $env:USERPROFILE "AppData\Local")
 }
 
-function Resolve-Profiles([string]$Raw, [bool]$SkipGui) {
+function Get-DocumentsRoot {
+  $realUserProfile = [Environment]::GetFolderPath("UserProfile")
+  if ($realUserProfile -and ($env:USERPROFILE -ieq $realUserProfile)) {
+    $docs = [Environment]::GetFolderPath("MyDocuments")
+    if ($docs) { return $docs }
+  }
+  return (Join-Path $env:USERPROFILE "Documents")
+}
+
+function Resolve-Profiles([string[]]$RawList, [bool]$SkipGui) {
+  $Raw = ($RawList -join ",")
   if ([string]::IsNullOrWhiteSpace($Raw)) {
     if ($SkipGui) {
       $Raw = "core,dev,ai,cloud"
@@ -95,13 +106,62 @@ function Test-CommandPresent([string]$Cmd) {
   return ($null -ne (Get-Command $Cmd -ErrorAction SilentlyContinue))
 }
 
+function Test-WindowsAppInstalled([string]$ExeName) {
+  if (-not $ExeName) { return $false }
+  if (Test-CommandPresent $ExeName) { return $true }
+
+  $regPaths = @(
+    "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\$ExeName",
+    "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\$ExeName"
+  )
+  foreach ($rp in $regPaths) {
+    if (Test-Path -LiteralPath $rp) {
+      try {
+        $exePath = (Get-ItemProperty -LiteralPath $rp -ErrorAction Stop).'(default)'
+        if ($exePath) {
+          $exePath = $exePath.Trim('"')
+          if (Test-Path -LiteralPath $exePath) { return $true }
+        }
+      } catch {
+        # Ignore unreadable registry key and continue fallback checks.
+      }
+    }
+  }
+
+  if ($ExeName -ieq "chrome.exe") {
+    $candidates = @()
+    if ($env:ProgramFiles) {
+      $candidates += (Join-Path $env:ProgramFiles "Google\Chrome\Application\chrome.exe")
+    }
+    if (${env:ProgramFiles(x86)}) {
+      $candidates += (Join-Path ${env:ProgramFiles(x86)} "Google\Chrome\Application\chrome.exe")
+    }
+    $candidates += (Join-Path (Get-LocalAppDataRoot) "Google\Chrome\Application\chrome.exe")
+    foreach ($c in $candidates) {
+      if (Test-Path -LiteralPath $c) { return $true }
+    }
+  }
+
+  return $false
+}
+
+function Test-PackageInstalled($Pkg) {
+  $cmd = Get-CheckCommand $Pkg
+  if ($cmd -and (Test-CommandPresent $cmd)) { return $true }
+  $appExe = Get-OptionalProperty $Pkg "check_app_exe_windows" $null
+  if ($appExe -and (Test-WindowsAppInstalled ([string]$appExe))) { return $true }
+  return $false
+}
+
 function Test-EntryExists([string]$Path) {
   return ($null -ne (Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue))
 }
 
 function Expand-LinkDest([string]$RawDest) {
   $expanded = $RawDest
-  if ($expanded.StartsWith("~/")) {
+  if ($expanded.StartsWith("~/Documents/")) {
+    $expanded = Join-Path (Get-DocumentsRoot) ($expanded.Substring(12) -replace "/", "\")
+  } elseif ($expanded.StartsWith("~/")) {
     $expanded = Join-Path $env:USERPROFILE ($expanded.Substring(2) -replace "/", "\")
   } elseif ($expanded.StartsWith('$APPDATA/')) {
     $expanded = Join-Path (Get-AppDataRoot) ($expanded.Substring(9) -replace "/", "\")
@@ -173,7 +233,9 @@ function Ensure-UserPathEntries([bool]$IsDryRun) {
   foreach ($dir in @((Join-Path $env:USERPROFILE ".local\bin"), (Join-Path $env:USERPROFILE ".agents\bin"))) {
     if (-not (Test-Path -LiteralPath $dir)) {
       if ($IsDryRun) {
-        Write-Output "[dry-run] mkdir $dir"
+        if (-not $script:DryRunPathLogged) {
+          Write-Output "[dry-run] mkdir $dir"
+        }
       } else {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
       }
@@ -187,7 +249,10 @@ function Ensure-UserPathEntries([bool]$IsDryRun) {
   }
 
   if ($IsDryRun) {
-    Write-Output "[dry-run] ensure User PATH contains .local\bin, .agents\bin, .bun\bin, .cargo\bin, WinGet\Links, npm"
+    if (-not $script:DryRunPathLogged) {
+      Write-Output "[dry-run] ensure User PATH contains .local\bin, .agents\bin, .bun\bin, .cargo\bin, WinGet\Links, npm"
+      $script:DryRunPathLogged = $true
+    }
     return
   }
 
@@ -328,18 +393,20 @@ function Invoke-Doctor($PackagesManifest, $LinksManifest, [string[]]$ActiveProfi
   foreach ($pkg in $PackagesManifest.packages) {
     if (-not (Test-PackageMatches $pkg $ActiveProfiles)) { continue }
     $cmd = Get-CheckCommand $pkg
-    if (-not $cmd) { continue }
+    $appExe = Get-OptionalProperty $pkg "check_app_exe_windows" $null
+    $probeLabel = if ($cmd) { $cmd } elseif ($appExe) { [string]$appExe } else { $null }
+    if (-not $probeLabel) { continue }
     $isOpt = [bool](Get-OptionalProperty $pkg "optional" $false)
-    if (Test-CommandPresent $cmd) {
+    if (Test-PackageInstalled $pkg) {
       if ($isOpt) { $optOk++ } else { $reqOk++ }
-      Write-Output ("  {0,-22} {1,-18} ok" -f $pkg.id, $cmd)
+      Write-Output ("  {0,-22} {1,-18} ok" -f $pkg.id, $probeLabel)
     } else {
       if ($isOpt) {
         $optMissing++
-        Write-Output ("  {0,-22} {1,-18} optional_missing" -f $pkg.id, $cmd)
+        Write-Output ("  {0,-22} {1,-18} optional_missing" -f $pkg.id, $probeLabel)
       } else {
         $reqMissing++
-        Write-Output ("  {0,-22} {1,-18} missing" -f $pkg.id, $cmd)
+        Write-Output ("  {0,-22} {1,-18} missing" -f $pkg.id, $probeLabel)
       }
     }
   }
@@ -444,8 +511,8 @@ if (-not $LinksOnly) {
 
   foreach ($pkg in $PackagesManifest.packages) {
     if (-not (Test-PackageMatches $pkg $ActiveProfiles)) { continue }
+    if (Test-PackageInstalled $pkg) { continue }
     $cmd = Get-CheckCommand $pkg
-    if ($cmd -and (Test-CommandPresent $cmd)) { continue }
 
     $wg = Get-OptionalProperty $pkg "winget" $null
     $inst = Get-OptionalProperty $pkg "installer" $null

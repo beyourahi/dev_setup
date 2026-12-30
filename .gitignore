@@ -2,6 +2,8 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+__pycache__/
+*.py[cod]
 
 # Secrets & local overrides (never commit)
 .env
